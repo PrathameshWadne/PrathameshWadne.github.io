@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathamesh Laxman Wadne — Forward Deployed Engineer (FDE)</title>
+<meta name="description" content="Portfolio of Prathamesh Laxman Wadne, targeting the Forward Deployed Engineer (FDE) role, with internship experience since October 2026. Builder of a document-understanding agent with RAG, tool calling and 50/50 evals, plus complete business software.">
+<meta property="og:title" content="Prathamesh Laxman Wadne — Forward Deployed Engineer (FDE)">
+<meta property="og:description" content="RAG agents, tool calling, evals, and complete business software — built end to end.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#141417; --text:#f5f5f4; --muted:#a3a3ad; --faint:#74747f;
+  --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.13); --border2:rgba(255,255,255,.22);
+  --orange:#ff6a00; --orange2:#ffa04d; --accent2:#ffa04d; --neutral:#d4d4d8;
+  --grad:linear-gradient(92deg,var(--orange),var(--orange2));
+  --shadow:0 24px 60px rgba(0,0,0,.45); --radius:22px;
+  --nav:rgba(12,12,14,.72);
+}
+html[data-theme="light"]{
+  --bg:#f4f4f5; --bg2:#e7e7ea; --text:#17171a; --muted:#52525b; --faint:#71717a;
+  --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.75);
+  --border:rgba(20,20,25,.12); --border2:rgba(20,20,25,.24);
+  --shadow:0 24px 50px rgba(0,0,0,.16); --nav:rgba(255,255,255,.66);
+  --orange:#e85d00; --orange2:#b84a00; --accent2:#b84a00; --neutral:#52525b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6; overflow-x:clip;
+  transition:background .4s ease,color .4s ease;
+}
+h1,h2,h3,.display{font-family:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
+::selection{background:var(--orange);color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+
+/* ---------- background ---------- */
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:radial-gradient(1100px 600px at 85% -10%,var(--bg2),transparent),var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.26;will-change:transform}
+.blob.a{width:560px;height:560px;background:#ff6a00;top:-220px;left:-120px;animation:drift 18s ease-in-out infinite alternate}
+.blob.b{width:520px;height:520px;background:#2a2a30;top:8%;right:-180px;animation:drift 22s ease-in-out infinite alternate-reverse}
+.blob.c{width:480px;height:480px;background:#1d1d21;bottom:-220px;left:34%;opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.14)}}
+.grid-overlay{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%)}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#spotlight{position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,106,0,.08),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:120}
+
+/* ---------- nav ---------- */
+header{position:fixed;top:14px;left:0;right:0;z-index:100;display:flex;justify-content:center;padding:0 14px}
+nav{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:999px;
+  background:var(--nav);border:1px solid var(--border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;padding:4px 10px 4px 4px}
+.avatar{width:36px;height:36px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:8px 13px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600;transition:.25s}
+.nav-links a:hover{color:var(--text);background:var(--glass2)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--glass);font-size:16px;transition:.25s}
+.icon-btn:hover{border-color:var(--border2);transform:translateY(-1px)}
+#menuBtn{display:none}
+.mobile-menu{display:none;position:fixed;top:76px;left:14px;right:14px;z-index:99;padding:14px;border-radius:20px;
+  background:var(--nav);border:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 14px;border-radius:12px;font-weight:600;color:var(--muted)}
+.mobile-menu a:hover{background:var(--glass2);color:var(--text)}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:84px 0 8px;scroll-margin-top:84px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange2)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2{font-size:clamp(30px,4.6vw,44px);margin:12px 0 10px}
+.lead{color:var(--muted);max-width:680px;font-size:17px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero>*{min-width:0}
+.bento .card,.proj,.flag-grid>*,.skill-card{min-width:0}
+.hero{padding-top:150px;display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;
+  background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,106,0,.55);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
+.hero h1{font-size:clamp(42px,6.6vw,68px);font-weight:800;margin:20px 0 8px}
+.typing{font-size:clamp(20px,3vw,27px);font-weight:700;min-height:1.5em}
+.caret{display:inline-block;width:3px;height:1em;background:var(--orange);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);font-size:17px;max-width:560px;margin:14px 0 28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-weight:750;font-size:15px;
+  border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(12px);overflow:hidden;transition:border-color .25s,box-shadow .25s;will-change:transform}
+.btn.primary{background:linear-gradient(92deg,var(--orange),#ff7d1f);color:#fff;border-color:transparent;box-shadow:0 14px 34px rgba(255,106,0,.30)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{border-color:var(--border2)}
+.trace{padding:22px;transform:rotate(1.2deg)}
+.trace-head{display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--muted)}
+.tdot{width:11px;height:11px;border-radius:50%}
+.trace pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.85;padding-top:14px;overflow-x:auto;white-space:pre}
+.k{color:var(--accent2)} .s{color:var(--orange2)} .n{color:var(--neutral)} .c{color:var(--faint)}
+.trace-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--glass2);color:var(--muted)}
+.chip b{color:var(--text)}
+
+/* ---------- stats + marquee ---------- */
+.stats{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:26px 18px;text-align:center}
+.stat + .stat{border-left:1px solid var(--border)}
+.stat .num{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:800}
+.stat .lbl{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+.marquee{margin-top:26px;overflow:hidden;border-radius:999px;padding:13px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-weight:750;color:var(--muted);white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:flex;align-items:center;gap:44px}
+.marquee-track i{font-style:normal;color:var(--orange)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;margin-top:34px}
+.bento .card{padding:26px;transition:transform .3s ease,border-color .3s ease}
+.bento .card:hover{transform:translateY(-4px);border-color:var(--border2)}
+.bento h3{font-size:19px;margin-bottom:8px}
+.bento p,.bento li{color:var(--muted);font-size:15px}
+.bento ul{list-style:none}
+.bento li{padding:3px 0}
+.bento li::before{content:"▸ ";color:var(--orange);font-weight:800}
+.b-wide{grid-column:span 2}.b-tall{grid-row:span 2}
+.b-icon{color:var(--orange2);width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;margin-bottom:14px;
+  background:var(--glass2);border:1px solid var(--border)}
+.steps{counter-reset:step;list-style:none}
+.steps li{counter-increment:step;padding:7px 0 7px 42px;position:relative}
+.steps li::before{content:counter(step);position:absolute;left:0;top:5px;width:28px;height:28px;border-radius:9px;
+  display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:13px}
+.steps b{color:var(--text)}
+
+/* ---------- flagship ---------- */
+.flagship{margin-top:34px;padding:36px;position:relative;overflow:hidden}
+.flagship::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 88% 0%,rgba(255,106,0,.16),transparent 65%);pointer-events:none}
+.flag-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;position:relative}
+.flag-grid h3{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}
+.flag-grid p{color:var(--muted)}
+.checks{list-style:none;margin-top:18px;display:grid;gap:10px}
+.checks li{padding-left:32px;position:relative;color:var(--muted);font-size:15px}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:rgba(255,106,0,.14);color:var(--accent2);font-weight:800;font-size:13px}
+.checks b{color:var(--text)}
+.flow{display:flex;flex-direction:column;gap:0}
+.flow-step{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--border)}
+.flow-step b{display:block;font-size:15px}
+.flow-step span{color:var(--muted);font-size:13.5px}
+.flow-arrow{text-align:center;color:var(--orange);font-weight:800;line-height:1.5}
+.metric-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+.exp{margin-top:34px;padding:36px;position:relative;overflow:hidden}
+.exp::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 8% 0%,rgba(255,106,0,.10),transparent 65%);pointer-events:none}
+.exp-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:relative}
+.exp-head h3{font-size:clamp(23px,3.2vw,30px)}
+.exp-head p{color:var(--muted);margin-top:4px}
+.exp-date{font-weight:800;font-size:13px;letter-spacing:.06em;padding:9px 16px;border-radius:999px;
+  color:#fff;background:linear-gradient(92deg,var(--orange),#ff7d1f);box-shadow:0 10px 26px rgba(255,106,0,.30);white-space:nowrap}
+.exp .checks{position:relative}
+.exp .metric-row{position:relative}
+
+/* ---------- projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 24px}
+.filter-btn{padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--border);
+  background:var(--glass);color:var(--muted);transition:.25s;backdrop-filter:blur(10px)}
+.filter-btn:hover{color:var(--text);border-color:var(--border2)}
+.filter-btn.active{background:linear-gradient(92deg,var(--orange),#ff7d1f);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(255,106,0,.32)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.proj{padding:26px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .3s;transform-style:preserve-3d;will-change:transform}
+.proj:hover{border-color:var(--border2)}
+.proj .glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%)}
+.proj:hover .glare{opacity:1}
+.proj .tag{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2)}
+.proj h3{font-size:20px;margin:10px 0 8px}
+.proj p{color:var(--muted);font-size:14.5px}
+.proj .tech{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.proj .open{font-weight:750;font-size:14px;color:var(--orange2)}
+.proj.hide{display:none}
+
+/* ---------- skills / timeline ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.skill-card{padding:28px}
+.skill-card h3{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:11px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips .chip{font-size:13px;padding:8px 14px;color:var(--text);transition:.25s}
+.chips .chip:hover{border-color:var(--orange);transform:translateY(-2px)}
+.timeline{margin-top:38px;position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--orange),#3f3f46);border-radius:2px}
+.t-item{position:relative;padding:0 0 30px}
+.t-item::before{content:"";position:absolute;left:-32px;top:5px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--orange);box-shadow:0 0 0 5px rgba(255,106,0,.15)}
+.t-item .when{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2)}
+.t-item h3{font-size:19px;margin:4px 0}
+.t-item p{color:var(--muted);font-size:15px;max-width:640px}
+
+/* ---------- contact / footer ---------- */
+.contact{margin-top:34px;padding:52px 34px;text-align:center;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 320px at 50% -10%,rgba(255,106,0,.12),transparent 65%);pointer-events:none}
+.contact h2{position:relative}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 28px;position:relative}
+.contact .btn-row{justify-content:center;position:relative}
+footer{position:relative;z-index:1;max-width:1140px;margin:70px auto 0;padding:30px 20px 42px;
+  border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+#topBtn{position:fixed;right:20px;bottom:20px;z-index:90;width:48px;height:48px;border-radius:50%;font-size:19px;
+  background:var(--nav);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s}
+#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ---------- modal ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(4,5,16,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-wrap.open{display:flex}
+.modal{max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:36px;position:relative;
+  background:var(--glass2);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.modal .tag{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent2)}
+.modal h3{font-size:27px;margin:10px 0 20px}
+.modal h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);margin:18px 0 5px}
+.modal p{color:var(--muted);font-size:15px}
+.modal .chips{margin-top:8px}
+#modalClose{position:absolute;top:16px;right:16px}
+.modal .btn{margin-top:26px}
+
+/* ---------- responsive ---------- */
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;padding-top:128px}
+  .trace{transform:none}
+  .flag-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  #menuBtn{display:grid}
+}
+@media(max-width:600px){
+  main{padding:0 16px}
+  .hero h1{font-size:clamp(33px,10.2vw,44px)}
+  .typing{font-size:19px}
+  .trace{padding:18px}
+  .trace pre{font-size:11.5px}
+  .trace-head{font-size:11.5px}
+  section{padding-top:62px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--border)}
+  .proj-grid,.skill-grid,.bento{grid-template-columns:1fr}
+  .b-wide{grid-column:span 1}
+  .flagship,.contact,.exp{padding:30px 22px}
+  .modal{padding:28px 22px}
+  .btn{padding:13px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="aurora" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<div id="spotlight" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top" aria-label="Prathamesh Laxman Wadne — home"><span class="avatar">PW</span><span>Prathamesh</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#flagship">Flagship</a><a href="#projects">Projects</a>
+      <a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme">☀</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#flagship">Flagship</a><a href="#projects">Projects</a>
+  <a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <span class="badge"><span class="dot" aria-hidden="true"></span> Target role: Forward Deployed Engineer (FDE)</span>
+      <h1>Hi, I'm <span class="grad-text">Prathamesh</span><br>Laxman Wadne</h1>
+      <div class="typing"><span id="typed">Forward Deployed Engineer (FDE)</span><span class="caret" aria-hidden="true"></span></div>
+      <p>I build AI agents and complete business software end to end — RAG, tool calling, structured outputs and evals on the AI side; working POS, CRM and automation systems on the product side. Understand the problem, build it, test it, ship it. Currently a Forward Deployed AI Engineer Intern at XtrazCon since October 2026.</p>
+      <div class="btn-row">
+        <a class="btn primary magnetic" href="#projects">View Projects →</a>
+        <a class="btn magnetic" href="https://github.com/PrathameshWadne" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn magnetic" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="glass trace reveal" aria-label="Example agent trace from the flagship project">
+      <div class="trace-head">
+        <span class="tdot" style="background:#52525b"></span><span class="tdot" style="background:#3f3f46"></span><span class="tdot" style="background:var(--orange)"></span>
+        <span style="margin-left:6px">document-understanding-agent · trace</span>
+      </div>
+<pre><span class="c"># one question, fully traced</span>
+<span class="k">tool</span>  search_documents(<span class="s">"payment terms"</span>)
+<span class="k">tool</span>  extract_fields(invoice, schema)
+<span class="k">tool</span>  validate_grounding(answer, citations)
+<span class="k">out</span>   { <span class="s">"answer"</span>: <span class="s">"Net 30…"</span>,
+        <span class="s">"confidence"</span>: <span class="n">0.94</span>, <span class="s">"refused"</span>: <span class="n">false</span> }
+<span class="k">eval</span>  <span class="n">50/50</span> cases passed</pre>
+      <div class="trace-foot">
+        <span class="chip">Hybrid <b>BM25 + vector RAG</b></span>
+        <span class="chip"><b>5</b> tools</span>
+        <span class="chip">Latency · tokens · <b>cost tracked</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="glass stats reveal" aria-label="Key numbers">
+    <div class="stat"><div class="num"><span data-count="50">0</span>/50</div><div class="lbl">Eval cases passed</div></div>
+    <div class="stat"><div class="num"><span data-count="34283">0</span></div><div class="lbl">Colleges in database</div></div>
+    <div class="stat"><div class="num"><span data-count="6">0</span>+</div><div class="lbl">Complete projects built</div></div>
+    <div class="stat"><div class="num"><span data-count="5">0</span></div><div class="lbl">Tool-calling tools</div></div>
+  </div>
+
+  <div class="glass marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ABOUT / BENTO -->
+  <section id="about">
+    <span class="eyebrow">About</span>
+    <h2>Builder first, <span class="grad-text">titles second</span></h2>
+    <p class="lead">An MCA student with internship experience since October 2026, shipping complete, tested software — not demos. Every project below was built, reviewed, fixed and packaged end to end.</p>
+    <div class="bento">
+      <article class="glass card b-wide reveal">
+        <div class="b-icon" aria-hidden="true">◎</div>
+        <h3>Who I am</h3>
+        <p>BCA (Science) graduate from Savitribai Phule Pune University (2025), now completing my MCA in April 2027 and working as a Forward Deployed AI Engineer Intern at XtrazCon since October 2026, where I built a 34,283-college outreach database and an internship hiring pipeline. My target role is <b style="color:var(--text)">Forward Deployed Engineer (FDE)</b> — the kind of work where you sit with a real customer problem and ship a working system for it.</p>
+      </article>
+      <article class="glass card b-tall reveal">
+        <div class="b-icon" aria-hidden="true">⚙</div>
+        <h3>How I work</h3>
+        <ol class="steps">
+          <li><b>Understand</b> — the real problem, in the user's words</li>
+          <li><b>Build</b> — exactly the scope that was asked</li>
+          <li><b>Test</b> — every flow, including delete and failure paths</li>
+          <li><b>Review &amp; fix</b> — check the actual output before delivery</li>
+          <li><b>Ship</b> — one complete, ready-to-use pack</li>
+        </ol>
+      </article>
+      <article class="glass card reveal">
+        <div class="b-icon" aria-hidden="true">◆</div>
+        <h3>AI focus</h3>
+        <ul><li>RAG &amp; document agents</li><li>Tool calling, structured outputs</li><li>Evals, guardrails, tracing</li></ul>
+      </article>
+      <article class="glass card reveal">
+        <div class="b-icon" aria-hidden="true">▣</div>
+        <h3>Education</h3>
+        <ul><li>BCA (Science) — 2025</li><li>MCA — completing April 2027</li></ul>
+      </article>
+      <article class="glass card reveal">
+        <div class="b-icon" aria-hidden="true">▤</div>
+        <h3>What I build</h3>
+        <ul><li>Complete local business software</li><li>Mail &amp; workflow automation</li><li>Verified data pipelines</li></ul>
+      </article>
+      <article class="glass card b-wide reveal">
+        <div class="b-icon" aria-hidden="true">➤</div>
+        <h3>The goal</h3>
+        <p>Start as a <b style="color:var(--text)">Forward Deployed Engineer (FDE)</b> from <b style="color:var(--text)">May 2027</b> and deploy AI into real business workflows. Experience so far: internship from October 2026 to present — the projects below are the proof of work.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <span class="eyebrow">Experience</span>
+    <h2>Internship <span class="grad-text">experience</span></h2>
+    <p class="lead">Real work, real users, real deadlines — building tools that a team actually uses for college outreach and internship hiring.</p>
+    <div class="glass exp reveal">
+      <div class="exp-head">
+        <div>
+          <h3>Forward Deployed AI Engineer Intern</h3>
+          <p><b style="color:var(--orange2)">XtrazCon Technology Pvt. Ltd., Pune</b> — software, automation &amp; data: college outreach and internship hiring systems</p>
+        </div>
+        <span class="exp-date">OCT 2026 — PRESENT</span>
+      </div>
+      <ul class="checks">
+        <li><b>College Outreach Database</b> — built an all-India database of <b>34,283 colleges</b> with 10,282 emails, 14,969 contacts and 16,415 websites, verified only from colleges' own websites. Unverified fields stay blank — nothing invented.</li>
+        <li><b>Internship Hiring Pipeline</b> — built a 3-tier Flask system (Applications / Assessments / Onboarding) where every mail goes through review → write → review → confirm → send. Individual emails only, per-candidate attachments, nobody mailed twice in a tier.</li>
+        <li><b>How the work runs</b> — exact scope, review the actual output and fix faults before delivery, and nothing sends without human confirmation.</li>
+      </ul>
+      <div class="metric-row">
+        <span class="chip"><b>34,283</b> colleges</span><span class="chip"><b>3-tier</b> hiring pipeline</span>
+        <span class="chip">Python · Flask · SMTP · Data verification</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAGSHIP -->
+  <section id="flagship">
+    <span class="eyebrow">Flagship project</span>
+    <h2>Document Understanding <span class="grad-text">Agent</span></h2>
+    <p class="lead">A serious portfolio project built to production standards: it answers questions over business documents, extracts structured fields, refuses when it should, and proves it with evals.</p>
+    <div class="glass flagship reveal">
+      <div class="flag-grid">
+        <div>
+          <h3>Answers you can verify, not just trust</h3>
+          <p>Hybrid BM25 + vector retrieval over business documents (MSA, invoice, SOW, SLA, policies), with exact-quote citations on every answer. Python, standard library only — web UI, API, CLI and Docker included.</p>
+          <ul class="checks">
+            <li><b>5 schema-defined tools</b> — search, extract, calculate, date difference, grounding validation</li>
+            <li><b>Structured JSON outputs</b> — answer, confidence, citations, warnings, refused flag</li>
+            <li><b>50 evaluation cases</b> — QA, extraction, tool use, refusal, adversarial — passing <b>50/50</b></li>
+            <li><b>Failure handling</b> — refusal behaviour and prompt-injection guardrails</li>
+            <li><b>Full tracing</b> — JSONL traces with latency, token and cost tracking</li>
+          </ul>
+          <div class="metric-row">
+            <span class="chip">Evals <b>50/50</b></span><span class="chip">Unit tests <b>9/9</b></span>
+            <span class="chip">Optional LLM, <b>offline fallback</b></span>
+          </div>
+          <div class="btn-row" style="margin-top:26px">
+            <a class="btn primary magnetic" href="https://github.com/PrathameshWadne/document-understanding-agent" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+        <div class="flow" aria-label="How the agent works">
+          <div class="flow-step"><div><b>Documents</b><span>MSA, invoice, SOW, SLA, employee &amp; security policies</span></div></div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-step"><div><b>Hybrid RAG</b><span>BM25 + vector search, exact-quote citations</span></div></div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-step"><div><b>Tool calling</b><span>5 schema-defined tools, validated inputs</span></div></div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-step"><div><b>Structured output</b><span>Schema-validated JSON with confidence &amp; warnings</span></div></div>
+          <div class="flow-arrow" aria-hidden="true">↓</div>
+          <div class="flow-step"><div><b>Evals + tracing</b><span>50 cases, latency / token / cost per run</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <span class="eyebrow">Projects</span>
+    <h2>Complete systems, <span class="grad-text">not screenshots</span></h2>
+    <p class="lead">Filter by type and click any card for the full story — problem, solution, tech and result.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ai">AI</button>
+      <button class="filter-btn" data-filter="business">Business Software</button>
+      <button class="filter-btn" data-filter="data">Data</button>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <span class="eyebrow">Skills</span>
+    <h2>What I work <span class="grad-text">with</span></h2>
+    <div class="skill-grid">
+      <article class="glass skill-card reveal"><h3><span aria-hidden="true">◆</span> AI / LLM</h3>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">Tool Calling</span><span class="chip">Structured Outputs</span><span class="chip">Evaluations</span><span class="chip">Prompt Engineering</span><span class="chip">Guardrails</span><span class="chip">Tracing &amp; Cost Tracking</span></div></article>
+      <article class="glass skill-card reveal"><h3><span aria-hidden="true"></></span> Languages</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span></div></article>
+      <article class="glass skill-card reveal"><h3><span aria-hidden="true">⬢</span> Web &amp; Tools</h3>
+        <div class="chips"><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">Git / GitHub</span><span class="chip">Docker</span><span class="chip">SMTP Automation</span></div></article>
+      <article class="glass skill-card reveal"><h3><span aria-hidden="true">▦</span> Data</h3>
+        <div class="chips"><span class="chip">SQLite</span><span class="chip">Excel / CSV Pipelines</span><span class="chip">Data Verification</span><span class="chip">Web Research</span></div></article>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <span class="eyebrow">Journey</span>
+    <h2>Education &amp; <span class="grad-text">next steps</span></h2>
+    <div class="timeline">
+      <div class="t-item reveal"><div class="when">2025</div><h3>BCA (Science)</h3>
+        <p>Savitribai Phule Pune University. The foundation: programming, databases and systems.</p></div>
+      <div class="t-item reveal"><div class="when">Oct 2026 — Present</div><h3>Forward Deployed AI Engineer Intern</h3>
+        <p>Building real systems as a Forward Deployed AI Engineer Intern at XtrazCon: the 34,283-college outreach database and the 3-tier internship hiring pipeline.</p></div>
+      <div class="t-item reveal"><div class="when">Now</div><h3>MCA in progress + building in public</h3>
+        <p>Completing the MCA while shipping complete projects — the document agent is live on GitHub, alongside POS, CRM, automation and data work.</p></div>
+      <div class="t-item reveal"><div class="when">April 2027</div><h3>MCA complete</h3>
+        <p>Postgraduate degree finished, portfolio and project proof ready.</p></div>
+      <div class="t-item reveal"><div class="when">May 2027</div><h3>Target: Forward Deployed Engineer (FDE)</h3>
+        <p>First role as a Forward Deployed Engineer — deploying AI into real customer workflows.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="glass contact reveal">
+      <span class="eyebrow" style="justify-content:center">Contact</span>
+      <h2>Let's build something <span class="grad-text">real</span></h2>
+      <p>Targeting Forward Deployed Engineer (FDE) roles — and open to conversations about RAG agents, automation and complete business software.</p>
+      <div class="btn-row">
+        <button class="btn primary magnetic" id="copyEmail" type="button">Copy Email</button>
+        <a class="btn magnetic" href="mailto:prathameshwadne2003@gmail.com">Email Me</a>
+        <a class="btn magnetic" href="https://github.com/PrathameshWadne" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn magnetic" href="https://in.linkedin.com/in/prathamesh-wadne" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p style="margin:22px auto 0;font-size:14px">prathameshwadne2003@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Prathamesh Laxman Wadne · Forward Deployed Engineer (FDE)</span>
+  <span>Built with HTML, CSS &amp; JavaScript — one self-contained file.</span>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="glass modal">
+    <button class="icon-btn" id="modalClose" aria-label="Close project details">✕</button>
+    <div class="tag" id="modalTag"></div>
+    <h3 id="modalTitle"></h3>
+    <h4>Problem</h4><p id="modalProblem"></p>
+    <h4>Solution</h4><p id="modalSolution"></p>
+    <h4>Result</h4><p id="modalResult"></p>
+    <h4>Tech</h4><div class="chips" id="modalTech"></div>
+    <div id="modalLink"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+/* ---------- theme ---------- */
+var root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+function setTheme(t){
+  root.setAttribute("data-theme", t);
+  themeBtn.textContent = t === "dark" ? "☀" : "☾";
+  try{ localStorage.setItem("pw-theme", t); }catch(e){}
+}
+try{
+  var saved = localStorage.getItem("pw-theme");
+  if(saved === "light" || saved === "dark") setTheme(saved);
+}catch(e){}
+themeBtn.addEventListener("click", function(){
+  setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+/* ---------- mobile menu ---------- */
+var menuBtn = document.getElementById("menuBtn"), mobileMenu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", function(){
+  var open = mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+mobileMenu.addEventListener("click", function(e){
+  if(e.target.tagName === "A"){
+    mobileMenu.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent = "☰";
+  }
+});
+
+/* ---------- typing rotator ---------- */
+var roles = ["Forward Deployed Engineer (FDE)","AI Agents & RAG","Complete Business Software","Python Developer"];
+var typed = document.getElementById("typed");
+if(reduced){
+  typed.textContent = roles[0];
+}else{
+  var ri = 0, ci = roles[0].length, deleting = true;
+  (function tick(){
+    var word = roles[ri];
+    if(deleting){
+      ci--;
+      if(ci === 0){ deleting = false; ri = (ri + 1) % roles.length; }
+    }else{
+      ci++;
+      if(ci === roles[ri].length){ deleting = true; typed.textContent = roles[ri]; setTimeout(tick, 1700); return; }
+    }
+    typed.textContent = roles[ri].slice(0, ci);
+    setTimeout(tick, deleting ? 42 : 78);
+  })();
+}
+
+/* ---------- marquee ---------- */
+var skills = ["RAG","AI Agents","Tool Calling","Structured Outputs","Evaluations","Python","Flask","Node.js","SQLite","Docker","REST APIs","Automation","Data Pipelines","Git / GitHub"];
+var half = skills.map(function(s){ return "<span>" + s + " <i>✦</i></span>"; }).join("");
+document.getElementById("marqueeTrack").innerHTML = half + half;
+
+/* ---------- reveal + counters ---------- */
+function animateCount(el){
+  var target = parseInt(el.getAttribute("data-count"), 10);
+  if(reduced){ el.textContent = target.toLocaleString("en-IN"); return; }
+  var start = null, dur = 1500;
+  function step(ts){
+    if(!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(animateCount);
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.18});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ---------- projects ---------- */
+var projects = [
+  {title:"Document Understanding Agent", cats:["ai"], tag:"AI · Flagship",
+   blurb:"RAG agent over business documents with tool calling, structured outputs, guardrails and 50/50 evals.",
+   problem:"Business documents hold answers, but plain chatbots hallucinate, give no citations, and can't prove they work.",
+   solution:"Hybrid BM25 + vector RAG with exact-quote citations, 5 schema-defined tools, schema-validated JSON outputs, refusal and prompt-injection guardrails, JSONL tracing with latency/token/cost tracking. Web UI, API, CLI and Docker; optional LLM with offline fallback.",
+   result:"50 evaluation cases (QA, extraction, tool use, refusal, adversarial) passing 50/50 after eval-driven fixes; 9/9 unit tests; public on GitHub.",
+   tech:["Python","RAG","Tool Calling","Structured Outputs","Evals","Docker"],
+   link:"https://github.com/PrathameshWadne/document-understanding-agent", linkText:"View on GitHub →"},
+  {title:"College Outreach Database", cats:["data"], tag:"Data · Internship Project",
+   blurb:"Internship project: all-India college database — 34,283 colleges with verified emails, contacts and websites. Nothing invented.",
+   problem:"College outreach needs accurate contacts at national scale, but public lists are incomplete and full of unverified data.",
+   solution:"Built during my internship at XtrazCon (October 2026–present): a verified database of 34,283 colleges across all streams: 10,282 emails (9,712 unique), 14,969 contacts, 16,322 addresses, 16,415 websites — taken only from colleges' own websites. Unverified fields stay blank.",
+   result:"A clean, sorted, outreach-ready dataset with an email-only subset, built with free tools only.",
+   tech:["Python","Data Verification","CSV Pipelines","Web Research"]},
+  {title:"Internship Hiring Pipeline", cats:["ai","business"], tag:"AI · Automation · Internship Project",
+   blurb:"Internship project: 3-tier hiring mail automation — applications, assessments, onboarding — with review and confirm before anything sends.",
+   problem:"Internship hiring mail is repetitive and error-prone: wrong candidates mailed twice, attachments mixed up, no review step.",
+   solution:"Built during my internship at XtrazCon (October 2026–present): a Flask app with three tiers (Applications / Assessments / Onboarding), each with review → write → review → confirm → send. Individual SMTP emails only — never batched, CC or BCC — per-candidate attachments, and nobody is mailed twice in a tier.",
+   result:"A safe, human-controlled pipeline where nothing sends without explicit review and confirmation.",
+   tech:["Python","Flask","SMTP","Workflow Automation"]},
+  {title:"Restaurant POS", cats:["business"], tag:"Business Software",
+   blurb:"Complete local restaurant point-of-sale: tables, orders, automated billing and a responsive waiter app.",
+   problem:"Small restaurants need a POS they own outright — no monthly fees, no cloud dependency, simple enough for staff to learn fast.",
+   solution:"A clean-room, fully local POS with username + password login, left-sidebar navigation, clear table selection, automated bill amounts with manual-only discounts, and a waiter app that fits phone screens. One-time-sale pack with setup, app and illustrated guide.",
+   result:"A complete, tested product pack (9/9 tests) ready to install and sell as a one-time purchase.",
+   tech:["JavaScript","SQLite","Local-First","Android App"]},
+  {title:"Hospital CRM", cats:["business"], tag:"Business Software",
+   blurb:"Local hospital software: patients, doctors, appointments with double-booking protection, reports and feedback.",
+   problem:"Clinics and small hospitals need patient and appointment management without monthly SaaS fees or cloud lock-in.",
+   solution:"Zero-dependency local app with role-based logins, patients/doctors/appointments, double-booking blocks, report portal, feedback and escalations, built-in automation, and a same-Wi-Fi phone app sharing the PC's data. Optional WhatsApp/AI features run on the hospital's own keys — never faked.",
+   result:"A sellable one-time-sale product with 30-day trial, lifetime licence key, brochure and removable demo data.",
+   tech:["Node.js","SQLite","Role-Based Access","Android App"]},
+  {title:"QR Split-Payment Design", cats:["ai","business"], tag:"AI · Fintech Design",
+   blurb:"One bill, auto-split by percentage into multiple buckets — designed honestly around how UPI actually works.",
+   problem:"Shops and groups want one QR payment to split automatically — for example rent, staff and owner shares from a single bill.",
+   solution:"Researched the constraint: a plain UPI QR pays exactly one account, so true splitting needs a licensed payment aggregator (such as Razorpay/Cashfree Route) or a ledger-plus-payouts design. Documented the compliant architecture instead of faking it.",
+   result:"An honest feasibility design that separates what UPI can do from what needs a licensed partner.",
+   tech:["UPI","Payment Aggregators","System Design"]},
+  {title:"AI Job-Market Research", cats:["data"], tag:"Data",
+   blurb:"518 AI fresher jobs and internships across Pune and Hyderabad — every posting, duplicates kept, gaps stated.",
+   problem:"Fresher job hunting runs on aggregator claims: stale posts, invented deadlines and shortlists dressed up as complete lists.",
+   solution:"Collected all 518 postings (Hyderabad 137 jobs + 182 internships, Pune 91 jobs + 108 internships) from major job boards, kept duplicates as separate rows, flagged 19 paid-training posts as not jobs, and verified deadlines against employers' own pages.",
+   result:"A complete, auditable market file with honest gaps — used to target real openings, not aggregator noise.",
+   tech:["Web Research","Data Cleaning","Excel","Verification"]}
+];
+
+var grid = document.getElementById("projGrid");
+projects.forEach(function(p, i){
+  var card = document.createElement("article");
+  card.className = "glass proj reveal";
+  card.setAttribute("data-cats", p.cats.join(" "));
+  card.setAttribute("tabindex","0");
+  card.setAttribute("role","button");
+  card.setAttribute("aria-label","Open details: " + p.title);
+  card.innerHTML =
+    '<div class="glare" aria-hidden="true"></div>' +
+    '<div class="tag">' + p.tag + "</div><h3>" + p.title + "</h3><p>" + p.blurb + "</p>" +
+    '<div class="tech">' + p.tech.slice(0,4).map(function(t){ return '<span class="chip">' + t + "</span>"; }).join("") + "</div>" +
+    '<span class="open">View story →</span>';
+  card.addEventListener("click", function(){ openModal(i); });
+  card.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(i); }
+  });
+  grid.appendChild(card);
+  io.observe(card);
+});
+
+/* filters */
+document.querySelectorAll(".filter-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    var f = btn.getAttribute("data-filter");
+    document.querySelectorAll(".proj").forEach(function(card){
+      var show = f === "all" || card.getAttribute("data-cats").split(" ").indexOf(f) !== -1;
+      card.classList.toggle("hide", !show);
+      if(show) card.classList.add("in");
+    });
+  });
+});
+
+/* tilt + glare */
+if(finePointer && !reduced){
+  document.querySelectorAll(".proj").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = "rotateX(" + ((0.5 - y) * 7).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 7).toFixed(2) + "deg) translateY(-3px)";
+      card.style.setProperty("--mx", (x * 100) + "%");
+      card.style.setProperty("--my", (y * 100) + "%");
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+  /* magnetic buttons */
+  document.querySelectorAll(".magnetic").forEach(function(btn){
+    btn.addEventListener("pointermove", function(e){
+      var r = btn.getBoundingClientRect();
+      var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = "translate(" + (x * 0.16).toFixed(1) + "px," + (y * 0.22).toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+  });
+  /* spotlight */
+  var spot = document.getElementById("spotlight");
+  window.addEventListener("pointermove", function(e){
+    spot.style.left = e.clientX + "px";
+    spot.style.top = e.clientY + "px";
+  }, {passive:true});
+}
+
+/* ---------- modal ---------- */
+var modalWrap = document.getElementById("modalWrap");
+var lastFocus = null;
+function openModal(i){
+  var p = projects[i];
+  lastFocus = document.activeElement;
+  document.getElementById("modalTag").textContent = p.tag;
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalProblem").textContent = p.problem;
+  document.getElementById("modalSolution").textContent = p.solution;
+  document.getElementById("modalResult").textContent = p.result;
+  document.getElementById("modalTech").innerHTML =
+    p.tech.map(function(t){ return '<span class="chip">' + t + "</span>"; }).join("");
+  document.getElementById("modalLink").innerHTML = p.link
+    ? '<a class="btn primary" href="' + p.link + '" target="_blank" rel="noopener">' + p.linkText + "</a>" : "";
+  modalWrap.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").focus();
+}
+function closeModal(){
+  modalWrap.classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+modalWrap.addEventListener("click", function(e){ if(e.target === modalWrap) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && modalWrap.classList.contains("open")) closeModal();
+});
+
+/* ---------- copy email ---------- */
+var copyBtn = document.getElementById("copyEmail");
+copyBtn.addEventListener("click", function(){
+  var email = "prathameshwadne2003@gmail.com";
+  function done(){
+    copyBtn.textContent = "Copied!";
+    setTimeout(function(){ copyBtn.textContent = "Copy Email"; }, 2200);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+  }else{ fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+
+/* ---------- scroll progress + top ---------- */
+var progress = document.getElementById("progress"), topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  topBtn.classList.toggle("show", h.scrollTop > 600);
+}, {passive:true});
+topBtn.addEventListener("click", function(){
+  window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
